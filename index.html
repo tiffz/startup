@@ -6,6 +6,7 @@
  
 <head> 
 <title>Startup Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /> 
 <meta http-equiv="Content-Script-Type" content="text/javascript" /> 
 <meta http-equiv="Content-Style-Type" content="text/css" />  
@@ -22,25 +23,25 @@
 <script src="js/main.js"></script>
 <script src="js/style.js"></script>
 
-<link href='http://fonts.googleapis.com/css?family=Roboto:400,100,300,300italic,100italic,400italic,500,500italic,700,700italic,900,900italic' rel='stylesheet' type='text/css'>
-<link href='http://fonts.googleapis.com/css?family=Source+Sans+Pro:200,300,400,600,700,900,200italic,300italic,400italic,600italic,700italic,900italic' rel='stylesheet' type='text/css'>
-<link href='http://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,800,700,400,600,300' rel='stylesheet' type='text/css'>
-<link href='http://fonts.googleapis.com/css?family=Lato:100,300,400,700,900,100italic,300italic,400italic,700italic,900italic' rel='stylesheet' type='text/css'>
-<link href='http://fonts.googleapis.com/css?family=Oswald:400,300,700' rel='stylesheet' type='text/css'>
-<link href='http://fonts.googleapis.com/css?family=Lobster' rel='stylesheet' type='text/css'>
-<link href='http://fonts.googleapis.com/css?family=Dancing+Script:400,700' rel='stylesheet' type='text/css'>
-<link href='http://fonts.googleapis.com/css?family=Allan:400,700' rel='stylesheet' type='text/css'>
-<link href='http://fonts.googleapis.com/css?family=Corben:400' rel='stylesheet' type='text/css'>
-<link href="http://fonts.googleapis.com/css?family=Nobile" rel="stylesheet" type="text/css">
-<link href="http://fonts.googleapis.com/css?family=Droid+Serif" rel="stylesheet" type="text/css">
-<link href="http://fonts.googleapis.com/css?family=Droid+Sans" rel="stylesheet" type="text/css">
-<link href="http://fonts.googleapis.com/css?family=Lekton" rel="stylesheet" type="text/css">
-<link href="http://fonts.googleapis.com/css?family=Molengo" rel="stylesheet" type="text/css">
-<link href="http://fonts.googleapis.com/css?family=Cardo" rel="stylesheet" type="text/css">
-<link href="http://fonts.googleapis.com/css?family=Josefin+Sans" rel="stylesheet" type="text/css">
-<link href="http://fonts.googleapis.com/css?family=Crimson+Text" rel="stylesheet" type="text/css">
-<link href="http://fonts.googleapis.com/css?family=Allerta" rel="stylesheet" type="text/css">
-<link href="http://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,300italic,100italic,400italic,500,500italic,700,700italic,900,900italic' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Source+Sans+Pro:200,300,400,600,700,900,200italic,300italic,400italic,600italic,700italic,900italic' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,800,700,400,600,300' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900,100italic,300italic,400italic,700italic,900italic' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Oswald:400,300,700' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Lobster' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Dancing+Script:400,700' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Allan:400,700' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Corben:400' rel='stylesheet' type='text/css'>
+<link href="https://fonts.googleapis.com/css?family=Nobile" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Sans" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Lekton" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Molengo" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Cardo" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Josefin+Sans" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Crimson+Text" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Allerta" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
 
 <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
 <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/css/bootstrap.min.css">
@@ -58,10 +59,13 @@
     <div class="before"></div>
 	  <div class="navbar masthead clearfix top" id="navigation">
       <div class="inner">
+        <button type="button" class="nav-toggle collapsed" data-toggle="collapse" data-target="#nav-links" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+          <i class="fa fa-bars" aria-hidden="true"></i>
+        </button>
         <a href="#home">
           <h3 class="masthead-brand" id="logo">Findr</h3>
         </a>
-        <nav>
+        <nav class="collapse" id="nav-links">
           <ul class="nav masthead-nav">
             <li class="active"><a href="#">Home</a></li>
             <li><a href="#about">About</a></li>
@@ -104,21 +108,21 @@
         <h2>Why <span class="company-name">Findr</span>?</h2>
       </div>
       <div class="row">
-        <div class="col-lg-4">
+        <div class="col-sm-4">
           <div class="backgroundcircle" id="icon1"></div>
           <h2 id="subHeading1">Heading</h2>
           <p id="subDesc1">Donec sed odio dui. Etiam porta sem malesuada magna mollis euismod. Nullam id dolor id nibh ultricies vehicula ut id elit. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Praesent commodo cursus magna.</p>
-        </div><!-- /.col-lg-4 -->
-        <div class="col-lg-4">
+        </div><!-- /.col-sm-4 -->
+        <div class="col-sm-4">
           <div class="backgroundcircle" id="icon2"></div>
           <h2 id="subHeading2">Heading</h2>
           <p id="subDesc2">Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. Cras mattis consectetur purus sit amet fermentum. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh.</p>
-        </div><!-- /.col-lg-4 -->
-        <div class="col-lg-4">
+        </div><!-- /.col-sm-4 -->
+        <div class="col-sm-4">
           <div class="backgroundcircle" id="icon3"></div>
           <h2 id="subHeading3">Heading</h2>
           <p id="subDesc3">Donec sed odio dui. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Vestibulum id ligula porta felis euismod semper. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.</p>
-        </div><!-- /.col-lg-4 -->
+        </div><!-- /.col-sm-4 -->
       </div><!-- /.row -->
 
     </div><!-- /.container -->
@@ -140,36 +144,36 @@
         <h2>Meet the <span class="company-name">Findr</span> team</h2>
       </div>
       <div class="row">
-        <div class="col-lg-4 team">
+        <div class="col-sm-4 team">
           <img class="img-circle" src="img/team/m/1.jpg" alt="Juan Pablo Montoya">
           <h2>Juan Pablo Montoya</h2>
           <p>Donec sed odio dui. Etiam porta sem malesuada magna mollis euismod. Nullam id dolor id nibh ultricies vehicula ut id elit. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Praesent commodo cursus magna.</p>
-        </div><!-- /.col-lg-4 -->
-        <div class="col-lg-4 team">
+        </div><!-- /.col-sm-4 -->
+        <div class="col-sm-4 team">
           <img class="img-circle" src="img/team/m/2.jpg" alt="Kyle Zimmerman">
           <h2>Kyle Zimmerman</h2>
           <p>Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. Cras mattis consectetur purus sit amet fermentum. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh.</p>
-        </div><!-- /.col-lg-4 -->
-        <div class="col-lg-4 team">
+        </div><!-- /.col-sm-4 -->
+        <div class="col-sm-4 team">
           <img class="img-circle" src="img/team/f/1.jpg" alt="Cheryl Collins">
           <h2>Cheryl Collins</h2>
           <p>Donec sed odio dui. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Vestibulum id ligula porta felis euismod semper. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.</p>
-        </div><!-- /.col-lg-4 -->
-        <div class="col-lg-4 team">
+        </div><!-- /.col-sm-4 -->
+        <div class="col-sm-4 team">
           <img class="img-circle" src="img/team/m/1.jpg" alt="Juan Pablo Montoya">
           <h2>Juan Pablo Montoya</h2>
           <p>Donec sed odio dui. Etiam porta sem malesuada magna mollis euismod. Nullam id dolor id nibh ultricies vehicula ut id elit. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Praesent commodo cursus magna.</p>
-        </div><!-- /.col-lg-4 -->
-        <div class="col-lg-4 team">
+        </div><!-- /.col-sm-4 -->
+        <div class="col-sm-4 team">
           <img class="img-circle" src="img/team/m/2.jpg" alt="Kyle Zimmerman">
           <h2>Kyle Zimmerman</h2>
           <p>Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. Cras mattis consectetur purus sit amet fermentum. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh.</p>
-        </div><!-- /.col-lg-4 -->
-        <div class="col-lg-4 team">
+        </div><!-- /.col-sm-4 -->
+        <div class="col-sm-4 team">
           <img class="img-circle" src="img/team/f/1.jpg" alt="Cheryl Collins">
           <h2>Cheryl Collins</h2>
           <p>Donec sed odio dui. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Vestibulum id ligula porta felis euismod semper. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.</p>
-        </div><!-- /.col-lg-4 -->
+        </div><!-- /.col-sm-4 -->
       </div><!-- /.row -->
     </div><!-- /.container -->
 
@@ -186,17 +190,17 @@
     <h2 id="sponsortitle">Our Sponsors</h2>
     <div id="sponsorholder" class="row">
     	<div id="sponsorinner">
-		    <div class="col-lg-4">
+		    <div class="col-sm-4">
 			    <a class="slink" id="slink1" href="#home">
 			      <h3 class="sponsor" id="slogo1">Sponsor1</h3>
 				  </a>
 			  </div>
-			  <div class="col-lg-4">
+			  <div class="col-sm-4">
 			    <a class="slink" id="slink2" href="#home">
 			      <h3 class="sponsor" id="slogo2">Sponsor2</h3>
 			    </a>
 		    </div>
-		    <div class="col-lg-4">
+		    <div class="col-sm-4">
 			    <a class="slink" id="slink3" href="#home">
 			      <h3 class="sponsor" id="slogo3">Sponsor3</h3>
 			    </a>
@@ -230,7 +234,7 @@
   <div id="trynow">
     <h2 id="bethefirst">Be the first to try out <span class="company-name">Company</span></h2>
     <form method="post" action="about.html" id="signup">
-      <input type="text" id="emailbox" name="Email" placeholder="Your Email">
+      <input type="email" id="emailbox" name="Email" placeholder="Your Email">
       <a class="btn btn-default" href="#" data-toggle="modal" data-target="#basicModal">Sign Up!</a>
     </form>
   </div>

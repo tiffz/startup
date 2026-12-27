@@ -54,7 +54,8 @@ $(document).ready(function() {
   $(".text-muted").css("background-color", accent.darken(-20).rgba());
 
   $("#cover-heading").css("font-family", headerFont);
-  $("#cover-heading").css("font-size", headerSize + "rem");
+  // The vw cap only bites on narrow screens; fitText() in style.js does the rest.
+  $("#cover-heading").css("font-size", "min(" + headerSize + "rem, 14vw)");
   $("#cover-heading").css("font-weight", headerWeight * 100);
   $("#cover-heading").css("letter-spacing", headerSpacing);
 

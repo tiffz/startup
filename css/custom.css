@@ -307,16 +307,10 @@ a:focus {outline:0 !important;}
   margin: 30px;
 }
 
-#sponsorholder {
-  position: relative; 
-  left: 50%; 
-  float: left;
-}
-
 #sponsorinner {
-  position: relative; 
-  left: -50%; 
-  float: left;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 #oursponsors {
@@ -328,7 +322,7 @@ a:focus {outline:0 !important;}
   margin-bottom: 80px;
 }
 
-#oursponsors .col-lg-4 {
+#oursponsors .col-sm-4 {
   width: auto;
   padding: 0px;
   margin: 20px 0px;
@@ -362,3 +356,237 @@ ul.share-buttons li{
 }
 
 
+/* RESPONSIVE LAYOUT
+-------------------------------------------------- */
+
+/* Let the hero own its photo, and grow past one screen if the text needs it. */
+#home {
+  position: relative;
+}
+
+/* #home floats, so without this the first quote starts underneath it. */
+.quote-row {
+  clear: both;
+}
+
+h2, h3, p {
+  overflow-wrap: break-word;
+}
+
+.sponsor {
+  display: block;
+  max-width: 100%;
+  margin: 0 30px;
+}
+
+#emailbox {
+  max-width: 100%;
+}
+
+.nav-toggle {
+  display: none;
+}
+
+/* Three across from tablets up. Cards differ in height, so start each row clean. */
+@media (min-width: 768px) {
+  #nav-links {
+    display: block;
+    visibility: visible;
+    height: auto !important;
+  }
+
+  #team .team:nth-child(3n + 1) {
+    clear: left;
+  }
+}
+
+/* Tablets: give the quotes back some of their side padding. */
+@media (max-width: 1199px) {
+  .featurette {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  blockquote {
+    padding-left: 115px;
+    padding-right: 115px;
+  }
+
+  blockquote:after {
+    right: 30px;
+  }
+}
+
+/* iOS Safari cannot combine a fixed background with background-size: cover. */
+@media (max-width: 1199px), (hover: none) {
+  #home .before {
+    background-attachment: scroll;
+  }
+}
+
+/* Phones */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 56px;
+  }
+
+  .container {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  #navigation,
+  #navigation.top {
+    height: auto;
+    min-height: 56px;
+    margin-bottom: 0;
+  }
+
+  #navigation .inner,
+  #navigation.scrolled .inner {
+    padding: 0 0 0 20px;
+    text-align: left;
+  }
+
+  #logo {
+    margin: 0 56px 0 0;
+    line-height: 56px;
+    white-space: nowrap;
+  }
+
+  .nav-toggle {
+    display: block;
+    float: right;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 24px;
+    line-height: 56px;
+  }
+
+  .nav-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -6px;
+  }
+
+  #nav-links {
+    clear: both;
+    padding-bottom: 8px;
+  }
+
+  #home nav li {
+    display: block;
+    margin: 0;
+  }
+
+  #home-text {
+    width: auto;
+    margin: 0 20px;
+    padding: 56px 0 24px;
+  }
+
+  #home-text p {
+    width: auto;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  #cover-heading {
+    line-height: 0.95em;
+  }
+
+  .featurette {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .quote-row {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  blockquote {
+    margin-top: 0;
+    padding: 80px 0 20px;
+    font-size: 140px;
+  }
+
+  blockquote:before,
+  blockquote:after {
+    top: 0;
+  }
+
+  blockquote:before {
+    left: 0;
+  }
+
+  blockquote:after {
+    right: 15px;
+  }
+
+  .col-md-7 .lead {
+    font-size: 2rem;
+  }
+
+  .featurette-heading {
+    font-size: 24px;
+  }
+
+  #oursponsors {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  #sponsorinner {
+    display: block;
+  }
+
+  footer {
+    padding: 30px 20px;
+  }
+
+  /* 16px stops iOS zooming in when the field gets focus. */
+  #emailbox {
+    display: block;
+    width: 100%;
+    height: 44px;
+    margin-bottom: 12px;
+    font-size: 16px;
+  }
+
+  #signup .btn {
+    display: block;
+    line-height: 32px;
+  }
+
+  .row > h2 {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  /* One even row, however narrow the phone. */
+  ul.share-buttons {
+    display: flex;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  ul.share-buttons li {
+    flex: 1;
+  }
+
+  ul.share-buttons li a {
+    display: block;
+    line-height: 44px;
+  }
+}
+
+/* Phones held sideways: keep the headline clear of the nav bar. */
+@media (min-width: 768px) and (max-height: 500px) {
+  #home-text {
+    padding: 90px 0 24px;
+  }
+}
