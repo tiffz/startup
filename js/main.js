@@ -6,11 +6,16 @@ var topColor = "#fff";
 var currentSite = window.location.href;
 var gotSeed = getSeedFromURL();
 if (gotSeed == "") {
-  var newUrl = currentSite + "?s=" + seed;
-  location.href = newUrl;
+  // Put the seed in the address without reloading, so a copied link shows the
+  // same startup but search engines see one page here, not a redirect.
+  // This must run before Google Analytics loads, or it counts a second visit.
+  history.replaceState(null, "", location.pathname + "?s=" + seed + location.hash);
+  currentSite = window.location.href;
 } else {
   seed = parseInt(gotSeed);
 }
+// The made-up company's name, for the share buttons.
+var startupName = "";
 $(document).ready(function() {
   while (realStartupsThatAskedToBeRemoved.includes(startupify(seed).toLowerCase())) {
     seed++;
@@ -46,7 +51,11 @@ $(document).ready(function() {
       headerSize = randomInt(seed * 11, 8, 4);
   }
 
-  document.title = name;
+  startupName = name;
+  // Plain /startup/ keeps the title from index.html, which is what people search for.
+  if (gotSeed != "") {
+    document.title = name + " - Startup Generator";
+  }
 
   $("body").css("font-family", font);
   startup.styleLogo("#logo");

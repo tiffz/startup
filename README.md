@@ -35,14 +35,19 @@ choice in the app derives from it — `randomInt`, `seedChoice`, `someChoices`,
 `seedChance` all take a seed and return the same answer for the same number.
 
 The seed lives in the URL as `?s=`. `js/main.js` reads it on load and, **if it
-is missing, redirects to the same page with a freshly generated one**:
+is missing, picks one and adds it to the address without reloading**:
 
 ```js
 var gotSeed = getSeedFromURL();
 if (gotSeed == "") {
-  location.href = currentSite + "?s=" + seed;
+  history.replaceState(null, "", location.pathname + "?s=" + seed + location.hash);
 }
 ```
+
+It used to redirect. Search engines then saw a different company at a new
+address on every visit, and never the words "Startup Generator". Now every
+version names `https://tiffzhang.com/startup/` as the main page (`canonical`),
+and the title and footer say what the page is. Keep all three.
 
 Two things follow, and both matter:
 
